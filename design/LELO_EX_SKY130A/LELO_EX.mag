@@ -1,0 +1,52 @@
+magic
+tech sky130A
+timestamp 1768574752
+<< locali >>
+rect -400 -506 -295 -466
+rect -600 -1505 150 -1500
+rect -600 -1595 -361 -1505
+rect -271 -1595 150 -1505
+rect -600 -1600 150 -1595
+<< viali >>
+rect -361 -1595 -271 -1505
+<< metal1 >>
+rect -428 -1416 -396 466
+rect -364 -1505 -268 448
+rect -150 350 100 450
+rect 0 50 100 350
+rect -150 -50 100 50
+rect 0 -750 100 -50
+rect -150 -850 100 -750
+rect 0 -1150 100 -850
+rect -150 -1250 100 -1150
+rect -364 -1595 -361 -1505
+rect -271 -1595 -268 -1505
+rect -364 -1601 -268 -1595
+use JNWATR_NCH_4C5F0  xo0 ../JNW_ATR_SKY130A
+timestamp 1740610800
+transform 1 0 -508 0 1 -686
+box -92 -64 668 464
+use JNWATR_NCH_4C5F0  xo1<0>
+timestamp 1740610800
+transform 1 0 -508 0 1 -286
+box -92 -64 668 464
+use JNWATR_NCH_4C5F0  xo1<1>
+timestamp 1740610800
+transform 1 0 -508 0 1 114
+box -92 -64 668 464
+use JNWATR_NCH_4C5F0  xo2<0>
+timestamp 1740610800
+transform 1 0 -508 0 1 -1486
+box -92 -64 668 464
+use JNWATR_NCH_4C5F0  xo2<1>
+timestamp 1740610800
+transform 1 0 -508 0 1 -1086
+box -92 -64 668 464
+<< labels >>
+flabel locali -600 -1600 -361 -1500 0 FreeSans 200 0 0 0 VSS
+port 5 nsew
+flabel metal1 s -428 -1466 -396 494 0 FreeSans 200 0 0 0 IBPS_5U
+port 6 nsew
+flabel metal1 s -172 -1250 100 -1150 0 FreeSans 200 0 0 0 IBNS_20U
+port 7 nsew
+<< end >>
