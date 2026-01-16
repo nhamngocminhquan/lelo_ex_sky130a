@@ -4,35 +4,47 @@
 [![DOCS](../../actions/workflows/docs.yaml/badge.svg)](../../actions/workflows/docs.yaml)
 
 # Who
-bigpopo
+Minh Quan Nham
 
 # Why
 
-<explain why you made this module>
+This module is a 1:4 NMOS current mirror. It is implemented to gain familiarity with the open-source design tools Xschem, Magic and ng-spice. The file structure is created by [cicconf](https://github.com/wulffern/cicconf), and simulation is automated by [cicsim](https://github.com/wulffern/cicsim).
 
 # How
 
-<explain short how you made this module>
+## Schematic & layout
 
+The current mirror uses 5 NMOS transistors (JNWATR_NCH_4C5F0). The schematic is made in Xschem:
+
+![Current mirror schematic](media/xch.png)
+
+Then, the layout is created in Magic. I first used [cicpy](https://github.com/wulffern/cicpy) to generate layout automatically, then redid it to learn Magic tools. 
+
+![Current mirror layout](media/mag.png)
+
+The DRC check passed in Magic. The LVS check between the extracted netlists of Xschem and Magic also passed:
+
+![LVS](media/lvs.png)
+
+## Simulation
+
+Both the schematic (`Sch`) and layout (`Lay`) netlists were simulated at all corners and with Monte-Carlo. The corners do not include voltage, as the circuit does not contain VDD. The results (written to [README.md](sim/LELO_EX/README.md)):
+
+![Circuit simulation](media/sim.png)
 
 # What
-
 
 | What            |        Cell/Name |
 | :----           |  :----:       |
 | Schematic       | design/LELO_EX_SKY130A/LELO_EX.sch |
 | Layout          | design/LELO_EX_SKY130A/LELO_EX.mag |
 
-
-
 # Signal interface
-
 
 | Signal       | Direction | Domain  | Description                               |
 | :---         | :---:     | :---:   | :---                                      |
-| VDD_1V8      | Input     | VDD_1V8 | Main supply                               |
-| OSC_TEMP_1V8 | Output    | VDD_1V8 | Temperature dependent oscillation frequency|
-| PWRUP_1V8    | Input     | VDD_1V8 | Power up the circuit
+| IBPS_5U      | Input     | None    | Nominal 5uA input                         |
+| IBNS_20U     | Output    | None    | Nominal 20uA output                       |
 | VSS          | Input     | Ground  |                                           |
 
 
@@ -42,5 +54,5 @@ bigpopo
 | Parameter           | Min     | Typ             | Max     | Unit  |
 | :---                | :---:   | :---:           | :---:   | :---: |
 | Technology          |         | Skywater 130 nm |         |       |
-| AVDD                | 1.7     | 1.8             | 1.9     | V     |
-| Temperature         | -40     | 27              | 125     | C     |
+| Output current      | 19      | 20              | 21      | uA    |
+| Gate-Source voltage | 0.3     | 0.6             | 0.8     | V     |
